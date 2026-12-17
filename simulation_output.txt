@@ -1,0 +1,44 @@
+iverilog -Wall -o sim/counter.vvp src/counter_fsm.v src/seven_seg_decoder.v tb/tb_counter_fsm.v
+vvp sim/counter.vvp
+VCD info: dumpfile sim/tb_counter_fsm.vcd opened for output.
+TEST 1: RESET
+PASS: Counter reset to 0
+
+TEST 2: RUN MODE
+Count = 0001, Seg = 0110000
+Count = 0010, Seg = 1101101
+Count = 0011, Seg = 1111001
+Count = 0100, Seg = 0110011
+Count = 0101, Seg = 1011011
+PASS: Counter increments correctly
+
+TEST 3: HOLD MODE
+Count = 0101, Seg = 1011011
+Count = 0101, Seg = 1011011
+Count = 0101, Seg = 1011011
+PASS: Counter holds its value
+
+TEST 4: RESUME
+PASS: Counter resumes correctly
+
+TEST 5: WRAP AROUND
+Count = 0001
+Count = 0010
+Count = 0011
+Count = 0100
+Count = 0101
+Count = 0110
+Count = 0111
+Count = 1000
+Count = 1001
+Count = 1010
+Count = 1011
+Count = 1100
+Count = 1101
+Count = 1110
+Count = 1111
+Count = 0000
+PASS: Counter wraps from 15 to 0
+
+ALL TESTS COMPLETED
+tb/tb_counter_fsm.v:114: $finish called at 266 (1ns)
